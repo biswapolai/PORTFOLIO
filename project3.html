@@ -1,0 +1,93 @@
+<!DOCTYPE html> 
+ <html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rock Paper Scissors Game</title>
+  <link rel="stylesheet" href="style3.css"> 
+
+  <!-- Vanta.js and Three.js -->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+</head>
+<body>
+  <div id="vanta-bg">
+    <h1>Rock Paper Scissors Game</h1>
+    <div class="choices">
+      <div class="choice" id="rock">
+        <img src="https://img.icons8.com/color/96/hand-rock.png" alt="Rock">
+      </div>
+      <div class="choice" id="paper">
+        <img src="https://img.icons8.com/color/96/hand.png" alt="Paper">
+      </div>
+      <div class="choice" id="scissors">
+        <img src="https://img.icons8.com/color/96/hand-scissors.png" alt="Scissors">
+      </div>
+    </div>
+
+    <div class="score-board">
+      <div class="score">
+        <p id="user-score">0</p>
+        <p>You</p>
+      </div>
+      <div class="score">
+        <p id="comp-score">0</p>
+        <p>Computer</p>
+      </div>
+    </div>
+
+    <div class="msg-container">
+      <p id="msg">Play your move</p>
+    </div>
+  </div>
+
+  <script src="script3.js"></script>
+  <script>
+    VANTA.NET({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      minHeight: 100.00,
+      minWidth: 100.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0xff5e5e,
+      backgroundColor: 0x0d0d0d,
+      points: 12.00,
+      maxDistance: 20.00,
+      spacing: 15.00
+    });
+  </script>
+</body>
+</html> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

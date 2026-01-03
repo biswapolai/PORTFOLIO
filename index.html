@@ -1,0 +1,285 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<video autoplay muted loop id="bg-video">
+  <source src="assets/videp3.mp4" type="video/mp4" />
+</video>
+
+ 
+
+  <div class="overlay"></div>
+
+  <header>
+    <nav>
+      <h1>MyPortfolio</h1>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="section">
+    <div class="content">
+      <h2 class="animate">Welcome to My 3D Portfolio</h2>
+      <p class="animate">Web Developer | Designer | Creator</p>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="content">
+      <h2 class="animate">About Me</h2>
+       <p>
+  Hello! I'm <strong>Biswaranjan</strong>, a dedicated and detail-oriented <strong>Full Stack Python Developer</strong> with a passion for building scalable, high-performance web applications. <br><br>
+
+  I specialize in developing robust backend systems using <span class="highlight">Python (Django / Flask)</span> and creating dynamic, responsive front-end experiences with <span class="highlight">HTML</span>, <span class="highlight">CSS</span>, and <span class="highlight">JavaScript</span>. <br><br>
+
+  With a deep understanding of database design, RESTful APIs, and deployment processes, I enjoy solving real-world problems through clean code and modern technologies. <br><br>
+
+  I'm always eager to learn, grow, and contribute to innovative tech projects that make a difference.
+</p>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="content">
+      <h2 class="animate">Projects</h2>
+      <div class="project-list animate">
+        <div class="project">
+           <a href="project1.html" >Project 1</a></div>
+        <div class="project"> <a href="project2.html" >Project 2</a></div>
+        <div class="project"> <a href="project3.html" >Project 3</a></div>
+      </div>
+    </div>
+  </section>
+
+
+<section id="contact" class="section contact-section">
+  <div class="content animated-contact">
+    <h2>Contact Me</h2>
+    <p class="subtitle">I’d love to hear from you! Let's work together.</p>
+    <form id="contact-form">
+      <div class="input-group">
+        <input type="text" name="name" required />
+        <label>Your Name</label>
+      </div>
+      <div class="input-group">
+        <input type="email" name="email" required />
+        <label>Your Email</label>
+      </div>
+      <div class="input-group">
+        <textarea name="message" rows="5" required></textarea>
+        <label>Your Message</label>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+  
+</head>
+<body>
+ <div id="intro">
+  <ul class="background-particles">
+  <li></li><li></li><li></li><li></li><li></li>
+  <li></li><li></li><li></li><li></li><li></li>
+   <li></li><li></li><li></li><li></li><li></li>
+  <li></li><li></li><li></li><li></li><li></li>
+</ul>
+
+  <div class="intro-content">
+
+    <h1 class="intro-heading">Welcome to My Portfolio</h1>
+    <h2 class="intro-subtitle">— Biswaranjan —</h2>
+  </div>
+</div>
+
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+  <source src="assets/video8.mp4" type="video/mp4" />
+</video>
+
+<!-- 3D Floating Shapes Canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Navbar -->
+<header>
+  <nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Sections -->
+<section id="home" class="section">
+  <div class="content">
+    <h2 class="animate">Welcome to My 3D Portfolio</h2>
+    <p class="animate">Web Developer | Designer | Creator</p>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="content">
+    <h2 class="animate">About Me</h2>
+    <p>
+         <p>
+  Hello! I'm <strong>Biswaranjan</strong>, a dedicated and detail-oriented <strong>Full Stack Python Developer</strong> with a passion for building scalable, high-performance web applications. <br><br>
+
+  I specialize in developing robust backend systems using <span class="highlight">Python (Django / Flask)</span> and creating dynamic, responsive front-end experiences with <span class="highlight">HTML</span>, <span class="highlight">CSS</span>, and <span class="highlight">JavaScript</span>. <br><br>
+
+  With a deep understanding of database design, RESTful APIs, and deployment processes, I enjoy solving real-world problems through clean code and modern technologies. <br><br>
+
+  I'm always eager to learn, grow, and contribute to innovative tech projects that make a difference.
+</p>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="content">
+    <h2 class="animate">Projects</h2>
+    <div class="project-list">
+      <div class="project tilt"><a href="project1.html">Weather App</a></div>
+      <div class="project tilt"><a href="project2.html">Tic Tac Toe</a></div>
+      <div class="project tilt"><a href="project3.html">Rock Paper Scissors Game</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact-section">
+  <div class="content animated-contact">
+    <h2>Contact Me</h2>
+    <p class="subtitle">Let’s build something awesome together!</p>
+    <form id="contact-form">
+      <div class="input-group">
+        <input type="text" name="name" required placeholder=" " />
+        <label>Your Name</label>
+      </div>
+      <div class="input-group">
+        <input type="email" name="email" required placeholder=" " />
+        <label>Your Email</label>
+      </div>
+      <div class="input-group">
+        <textarea name="message" rows="5" required placeholder=" "></textarea>
+        <label>Your Message</label>
+      </div>
+      <button type="submit" class="tilt">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+
+<!-- Smooth scroll and active underline effect -->
+<script>
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      window.scrollTo({
+        top: target.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Highlight nav links on scroll
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+
+
+
+
+<script>
+  VANTA.NET({
+    el: "#intro",
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    scale: 1.00,
+    scaleMobile: 1.00,
+    color: 0x00ffff,
+    backgroundColor: 0x000000
+  })
+</script>
+
+</body>
+</html>
+
+ 

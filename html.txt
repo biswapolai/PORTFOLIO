@@ -1,0 +1,350 @@
+
+
+<!-- 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+  <source src="assets/video.mp4" type="video/mp4" />
+</video>
+
+<!-- 3D Floating Shapes Canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Navbar -->
+<header>
+  <nav>
+    <h1>MyPortfolio</h1>
+    <ul>
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Sections -->
+<section id="home" class="section">
+  <div class="content">
+    <h2 class="animate">Welcome to My 3D Portfolio</h2>
+    <p class="animate">Web Developer | Designer | Creator</p>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="content">
+    <h2 class="animate">About Me</h2>
+    <p>
+      Hello! I'm <strong>Biswaranjan</strong>, a dedicated <strong>Full Stack Python Developer</strong> passionate about crafting modern web apps with 
+      <span class="highlight">Django</span>, <span class="highlight">Flask</span>, <span class="highlight">HTML/CSS/JS</span>. 
+    </p>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="content">
+    <h2 class="animate">Projects</h2>
+    <div class="project-list">
+      <div class="project tilt"><a href="project1.html">Project 1</a></div>
+      <div class="project tilt"><a href="project2.html">Project 2</a></div>
+      <div class="project tilt"><a href="project3.html">Project 3</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact-section">
+  <div class="content animated-contact">
+    <h2>Contact Me</h2>
+    <p class="subtitle">Let’s build something awesome together!</p>
+    <form id="contact-form">
+      <div class="input-group">
+        <input type="text" name="name" required placeholder=" " />
+        <label>Your Name</label>
+      </div>
+      <div class="input-group">
+        <input type="email" name="email" required placeholder=" " />
+        <label>Your Email</label>
+      </div>
+      <div class="input-group">
+        <textarea name="message" rows="5" required placeholder=" "></textarea>
+        <label>Your Message</label>
+      </div>
+      <button type="submit" class="tilt">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+
+<!-- Smooth scroll and active underline effect -->
+<script>
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      window.scrollTo({
+        top: target.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Highlight nav links on scroll
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  color: #fff;
+  background: #111;
+}
+
+#bg-video {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+}
+
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+/* Removed blur overlay 
+.overlay {
+  display: none;
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+}
+
+nav h1 {
+  font-size: 2rem;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+nav a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  padding-bottom: 5px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 3px;
+  background-color: #00ffff;
+  transition: width 0.4s ease-in-out;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a.active {
+  color: #00ffff;
+}
+
+.section {
+  min-height: 100vh;
+  padding: 8rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.content {
+  max-width: 800px;
+  animation: fadeInUp 1s ease-out;
+  font-size: 25px;
+  
+
+
+}
+
+.animate {
+  animation: fadeInUp 1s ease-in-out;
+}
+
+.project-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.project {
+  background: #1e1e1e;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 25px #0ff;
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 180px;
+}
+
+.project a {
+  color: #fff;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.project:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px #00ffff;
+}
+
+.contact-section .input-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 1rem;
+  background: transparent;
+  border: 2px solid #0ff;
+  color: #fff;
+  border-radius: 10px;
+  outline: none;
+  font-size: 1rem;
+}
+
+label {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  color: #aaa;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label,
+textarea:focus + label,
+textarea:not(:placeholder-shown) + label {
+  top: -1rem;
+  font-size: 0.9rem;
+  color: #0ff;
+}
+
+button {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  background: #0ff;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #00cfcf;
+  box-shadow: 0 0 20px #0ff;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+} */
+
+
+
+
+
+
+
